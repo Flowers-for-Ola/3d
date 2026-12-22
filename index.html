@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Flowers for Ola</title>
+<meta name="description" content="A crystal bouquet of beaded roses, pleated wrapping and a gold bow that assembles itself out of light.">
+<meta property="og:title" content="Flowers for Ola">
+<meta property="og:description" content="A crystal bouquet of beaded roses, pleated wrapping and a gold bow that assembles itself out of light.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://flowers-for-ola.github.io/3d/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden}
+  #stage{position:fixed;inset:0;display:block;background:#000;touch-action:none}
+  #vign{position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 40%, rgba(0,0,0,.40) 84%, rgba(0,0,0,.75) 100%)}
+  #hint{position:fixed;left:0;right:0;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 20px);text-align:center;
+        font:10px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#f6c9d8;opacity:0;
+        letter-spacing:.24em;text-transform:lowercase;pointer-events:none;user-select:none;
+        transition:opacity 1.2s ease .4s;z-index:3}
+  #hint.on{opacity:.30}
+  #credit{position:fixed;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));
+        text-align:center;font:9px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#9a8f96;opacity:.62;
+        letter-spacing:.06em;pointer-events:auto;user-select:none;z-index:3}
+  #credit a{color:#b9a4ae;text-decoration:none;border-bottom:1px solid rgba(185,164,174,.35)}
+  #gate{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;
+        z-index:5;transition:opacity .65s ease}
+  #gate.gone{opacity:0;pointer-events:none}
+  #gate button{
+    font:600 clamp(17px,5.4vw,24px)/1.6 "Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;
+    color:#ffd9e6;background:rgba(202,66,108,.12);
+    border:1px solid rgba(246,150,186,.55);border-radius:999px;padding:.8em 1.6em;
+    direction:rtl;letter-spacing:.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 10px 44px rgba(220,80,130,.20), 0 0 0 1px rgba(0,0,0,.35) inset;
+    transition:transform .12s ease, background .3s ease}
+  #gate button:active{transform:scale(.975);background:rgba(202,66,108,.20)}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="vign"></div>
+<div id="gate"><button id="startBtn" type="button">دوسي هنا يا علا</button></div>
+<div id="hint">drag to turn &middot; pinch to zoom</div>
+<div id="credit">after <a href="https://github.com/miraasefmira-jpg/3D-Sparkling-Flower-Bouquet" target="_blank" rel="noopener">3D-Sparkling-Flower-Bouquet</a> by miraasefmira-jpg</div>
+<script type="importmap">
+{ "imports": { "three": "./three.module.js" } }
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
